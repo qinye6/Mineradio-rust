@@ -363,7 +363,11 @@ impl GpuRenderer {
                         right: (run.rect[0] + run.rect[2]) as i32,
                         bottom: (run.rect[1] + run.rect[3]) as i32,
                     },
-                    default_color: Color::rgb(240, 244, 248),
+                    default_color: text_run_color(
+                        &self.palette.text_muted,
+                        &self.palette.text_primary,
+                        run.emphasis,
+                    ),
                     custom_glyphs: &[],
                 })
                 .collect::<Vec<_>>();
@@ -403,6 +407,27 @@ impl GpuRenderer {
         output.present();
         Ok(())
     }
+}
+
+fn text_run_color(muted: &LinearRgba, primary: &LinearRgba, emphasis: f32) -> Color {
+    let t = emphasis.clamp(0.0, 1.0);
+    let lerp = |low: f32, high: f32| low + (high - low) * t;
+    Color::rgba(
+        linear_to_srgb_u8(lerp(muted.r, primary.r)),
+        linear_to_srgb_u8(lerp(muted.g, primary.g)),
+        linear_to_srgb_u8(lerp(muted.b, primary.b)),
+        linear_to_srgb_u8(lerp(muted.a, primary.a)),
+    )
+}
+
+fn linear_to_srgb_u8(value: f32) -> u8 {
+    let value = value.clamp(0.0, 1.0);
+    let srgb = if value <= 0.003_130_8 {
+        value * 12.92
+    } else {
+        1.055 * value.powf(1.0 / 2.4) - 0.055
+    };
+    (srgb.clamp(0.0, 1.0) * 255.0).round() as u8
 }
 
 fn quad_vertices_for(
@@ -482,5 +507,20 @@ mod tests {
         assert_eq!(config.width, 1);
         assert_eq!(config.height, 1);
         assert_eq!(config.desired_maximum_frame_latency, 2);
+    }
+
+    #[test]
+    fn text_run_color_tracks_emphasis_endpoints() {
+        let muted = LinearRgba::new(0.1, 0.1, 0.1, 1.0);
+        let primary = LinearRgba::new(1.0, 1.0, 1.0, 1.0);
+
+        assert_eq!(
+            text_run_color(&muted, &primary, 0.0),
+            Color::rgb(89, 89, 89)
+        );
+        assert_eq!(
+            text_run_color(&muted, &primary, 1.0),
+            Color::rgba(255, 255, 255, 255)
+        );
     }
 }
