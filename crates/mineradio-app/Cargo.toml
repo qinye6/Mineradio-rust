@@ -10,6 +10,7 @@ repository.workspace = true
 anyhow.workspace = true
 mineradio-core = { path = "../mineradio-core" }
 mineradio-renderer = { path = "../mineradio-renderer" }
+mineradio-ui = { path = "../mineradio-ui" }
 pollster.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true

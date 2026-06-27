@@ -1,7 +1,5 @@
-mod app;
-
 use anyhow::Result;
-use app::MineradioNativeApp;
+use mineradio_app::app::MineradioNativeApp;
 use tracing_subscriber::EnvFilter;
 use winit::event_loop::{ControlFlow, EventLoop};
 
@@ -11,7 +9,7 @@ fn main() -> Result<()> {
         .init();
 
     let event_loop = EventLoop::new()?;
-    event_loop.set_control_flow(ControlFlow::Wait);
+    event_loop.set_control_flow(ControlFlow::Poll);
 
     let mut app = MineradioNativeApp::new();
     event_loop.run_app(&mut app)?;

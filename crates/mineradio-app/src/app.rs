@@ -1,17 +1,35 @@
 use std::sync::Arc;
+use std::time::Instant;
 
-use mineradio_core::APP_NAME;
+use mineradio_core::time::FrameClock;
+use mineradio_core::ui::{UiPoint, UiSize};
 use mineradio_renderer::gpu::GpuRenderer;
+use mineradio_ui::input::UiInputEvent;
+use mineradio_ui::model::UiModel;
 use tracing::{debug, error, info};
 use winit::application::ApplicationHandler;
-use winit::dpi::LogicalSize;
-use winit::event::WindowEvent;
+use winit::dpi::{LogicalSize, PhysicalPosition, PhysicalSize};
+use winit::event::{ElementState, MouseScrollDelta, WindowEvent};
 use winit::event_loop::ActiveEventLoop;
+use winit::keyboard::{Key, NamedKey};
 use winit::window::{Window, WindowAttributes, WindowId};
+
+pub fn pointer_to_ui_point(position: PhysicalPosition<f64>) -> UiPoint {
+    UiPoint::new(position.x as f32, position.y as f32)
+}
+
+pub fn scroll_delta_to_lines(delta: MouseScrollDelta) -> f32 {
+    match delta {
+        MouseScrollDelta::LineDelta(_, y) => y,
+        MouseScrollDelta::PixelDelta(position) => position.y as f32 / 32.0,
+    }
+}
 
 pub struct MineradioNativeApp {
     window: Option<Arc<Window>>,
     renderer: Option<GpuRenderer>,
+    frame_clock: Option<FrameClock>,
+    ui: Option<UiModel>,
 }
 
 impl MineradioNativeApp {
@@ -19,6 +37,17 @@ impl MineradioNativeApp {
         Self {
             window: None,
             renderer: None,
+            frame_clock: None,
+            ui: None,
+        }
+    }
+
+    fn resize_ui(&mut self, size: PhysicalSize<u32>) {
+        if let Some(ui) = self.ui.as_mut() {
+            ui.handle_input(UiInputEvent::Resized(UiSize::new(
+                size.width as f32,
+                size.height as f32,
+            )));
         }
     }
 }
@@ -36,7 +65,7 @@ impl ApplicationHandler for MineradioNativeApp {
         }
 
         let attrs = WindowAttributes::default()
-            .with_title(format!("{APP_NAME} Rust Native"))
+            .with_title("Mineradio Rust Native")
             .with_inner_size(LogicalSize::new(1280.0, 720.0))
             .with_min_inner_size(LogicalSize::new(960.0, 540.0));
 
@@ -47,15 +76,22 @@ impl ApplicationHandler for MineradioNativeApp {
         );
         let renderer = pollster::block_on(GpuRenderer::new(window.clone()))
             .expect("failed to create Mineradio GPU renderer");
+        let size = window.inner_size();
 
-        info!("created native window {:?}", window.id());
+        self.ui = Some(UiModel::new(UiSize::new(
+            size.width as f32,
+            size.height as f32,
+        )));
+        self.frame_clock = Some(FrameClock::new(Instant::now()));
         self.renderer = Some(renderer);
         self.window = Some(window.clone());
+
+        info!("created native window {:?}", window.id());
         window.request_redraw();
     }
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, id: WindowId, event: WindowEvent) {
-        let Some(window) = self.window.as_ref() else {
+        let Some(window) = self.window.clone() else {
             return;
         };
         if window.id() != id {
@@ -72,14 +108,67 @@ impl ApplicationHandler for MineradioNativeApp {
                 if let Some(renderer) = self.renderer.as_mut() {
                     renderer.resize(size);
                 }
+                self.resize_ui(size);
+                window.request_redraw();
+            }
+            WindowEvent::CursorMoved { position, .. } => {
+                if let Some(ui) = self.ui.as_mut() {
+                    ui.handle_input(UiInputEvent::PointerMoved(pointer_to_ui_point(position)));
+                }
+                window.request_redraw();
+            }
+            WindowEvent::MouseInput { state, .. } => {
+                if let Some(ui) = self.ui.as_mut() {
+                    match state {
+                        ElementState::Pressed => {
+                            ui.handle_input(UiInputEvent::PointerPressedPrimary)
+                        }
+                        ElementState::Released => {
+                            ui.handle_input(UiInputEvent::PointerReleasedPrimary)
+                        }
+                    }
+                }
+                window.request_redraw();
+            }
+            WindowEvent::MouseWheel { delta, .. } => {
+                if let Some(ui) = self.ui.as_mut() {
+                    ui.handle_input(UiInputEvent::WheelScrolled {
+                        delta_y: scroll_delta_to_lines(delta),
+                    });
+                }
+                window.request_redraw();
+            }
+            WindowEvent::KeyboardInput { event, .. } => {
+                if event.state == ElementState::Pressed {
+                    if let Some(ui) = self.ui.as_mut() {
+                        match event.logical_key {
+                            Key::Named(NamedKey::Tab) => ui.handle_input(UiInputEvent::FocusNext),
+                            Key::Named(NamedKey::Enter) => {
+                                ui.handle_input(UiInputEvent::ActivateFocused)
+                            }
+                            Key::Character(ref text) if text.eq_ignore_ascii_case("v") => {
+                                ui.handle_input(UiInputEvent::ToggleConsoleDrawer)
+                            }
+                            _ => {}
+                        }
+                    }
+                }
                 window.request_redraw();
             }
             WindowEvent::RedrawRequested => {
-                if let Some(renderer) = self.renderer.as_mut() {
-                    if let Err(err) = renderer.render() {
+                if let (Some(ui), Some(clock), Some(renderer)) = (
+                    self.ui.as_mut(),
+                    self.frame_clock.as_mut(),
+                    self.renderer.as_mut(),
+                ) {
+                    let frame = clock.tick(Instant::now());
+                    ui.tick(frame);
+                    let snapshot = ui.snapshot();
+                    if let Err(err) = renderer.render(&snapshot) {
                         error!("render failed: {err:?}");
                     }
                 }
+                window.request_redraw();
             }
             _ => {}
         }

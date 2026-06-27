@@ -1064,6 +1064,7 @@ dependencies = [
  "anyhow",
  "mineradio-core",
  "mineradio-renderer",
+ "mineradio-ui",
  "pollster",
  "tracing",
  "tracing-subscriber",
