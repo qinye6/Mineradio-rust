@@ -43,6 +43,10 @@ pub fn required_baseline_ids() -> &'static [&'static str] {
         "visual-console-open",
         "desktop-lyrics-dark-bg",
         "desktop-lyrics-light-bg",
+        "phase2-shell-default",
+        "phase2-console-drawer-open",
+        "phase2-playlist-row-selected",
+        "phase2-search-focused",
     ]
 }
 
@@ -53,14 +57,16 @@ mod tests {
     #[test]
     fn required_baseline_ids_are_stable_and_unique() {
         let ids = required_baseline_ids();
-        assert_eq!(ids.len(), 16);
+        assert_eq!(ids.len(), 20);
 
         let mut sorted = ids.to_vec();
         sorted.sort_unstable();
         sorted.dedup();
         assert_eq!(sorted.len(), ids.len());
-        assert!(ids.contains(&"normal-playback-1280x720"));
-        assert!(ids.contains(&"desktop-lyrics-light-bg"));
+        assert!(ids.contains(&"phase2-shell-default"));
+        assert!(ids.contains(&"phase2-console-drawer-open"));
+        assert!(ids.contains(&"phase2-playlist-row-selected"));
+        assert!(ids.contains(&"phase2-search-focused"));
     }
 
     #[test]

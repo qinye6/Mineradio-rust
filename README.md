@@ -16,7 +16,8 @@ If this machine needs a Cargo mirror, configure it in the user-level Cargo confi
 
 ## Architecture
 
-- `mineradio-core`: domain models and baseline schemas.
+- `mineradio-core`: shared baseline schemas, scene contracts, and timing/UI primitives.
+- `mineradio-ui`: retained UI state, layout, hit testing, and scene snapshot generation.
 - `mineradio-renderer`: renderer primitives and GPU-facing types.
 - `mineradio-app`: native window/event-loop executable.
 - `baseline-freeze`: visual baseline validation tool.

@@ -126,5 +126,37 @@
     "width": 1280,
     "height": 720,
     "description": "Desktop lyrics over light background."
+  },
+  {
+    "id": "phase2-shell-default",
+    "kind": "screenshot",
+    "file_name": "phase2-shell-default.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Phase 2 default shell state with all four shell regions visible."
+  },
+  {
+    "id": "phase2-console-drawer-open",
+    "kind": "screenshot",
+    "file_name": "phase2-console-drawer-open.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Phase 2 shell state with the visual console drawer open."
+  },
+  {
+    "id": "phase2-playlist-row-selected",
+    "kind": "screenshot",
+    "file_name": "phase2-playlist-row-selected.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Phase 2 shell state with a selected playlist row."
+  },
+  {
+    "id": "phase2-search-focused",
+    "kind": "screenshot",
+    "file_name": "phase2-search-focused.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Phase 2 shell state with the search field focused."
   }
 ]
