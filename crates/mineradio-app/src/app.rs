@@ -14,6 +14,8 @@ use winit::event_loop::ActiveEventLoop;
 use winit::keyboard::{Key, NamedKey};
 use winit::window::{Window, WindowAttributes, WindowId};
 
+const PIXELS_PER_SCROLL_LINE: f32 = 32.0;
+
 pub fn pointer_to_ui_point(position: PhysicalPosition<f64>) -> UiPoint {
     UiPoint::new(position.x as f32, position.y as f32)
 }
@@ -21,7 +23,7 @@ pub fn pointer_to_ui_point(position: PhysicalPosition<f64>) -> UiPoint {
 pub fn scroll_delta_to_lines(delta: MouseScrollDelta) -> f32 {
     match delta {
         MouseScrollDelta::LineDelta(_, y) => y,
-        MouseScrollDelta::PixelDelta(position) => position.y as f32 / 32.0,
+        MouseScrollDelta::PixelDelta(position) => position.y as f32 / PIXELS_PER_SCROLL_LINE,
     }
 }
 
@@ -139,6 +141,8 @@ impl ApplicationHandler for MineradioNativeApp {
                 window.request_redraw();
             }
             WindowEvent::KeyboardInput { event, .. } => {
+                // The current UI model reacts to discrete keyboard actions on key press only.
+                // Release events do not carry additional state transitions yet.
                 if event.state == ElementState::Pressed {
                     if let Some(ui) = self.ui.as_mut() {
                         match event.logical_key {
