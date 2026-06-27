@@ -26,18 +26,26 @@ impl LinearRgba {
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct MineradioPalette {
     pub background: LinearRgba,
-    pub glass_fill: LinearRgba,
-    pub glass_edge: LinearRgba,
+    pub panel_fill: LinearRgba,
+    pub drawer_fill: LinearRgba,
+    pub search_fill: LinearRgba,
+    pub edge_light: LinearRgba,
     pub highlight: LinearRgba,
+    pub text_primary: LinearRgba,
+    pub text_muted: LinearRgba,
 }
 
 impl MineradioPalette {
     pub fn phase_one_default() -> Self {
         Self {
             background: LinearRgba::from_srgb_u8(5, 7, 12, 255),
-            glass_fill: LinearRgba::from_srgb_u8(18, 22, 32, 210),
-            glass_edge: LinearRgba::from_srgb_u8(214, 248, 255, 112),
-            highlight: LinearRgba::from_srgb_u8(244, 210, 138, 255),
+            panel_fill: LinearRgba::from_srgb_u8(16, 20, 28, 230),
+            drawer_fill: LinearRgba::from_srgb_u8(12, 18, 26, 242),
+            search_fill: LinearRgba::from_srgb_u8(22, 26, 34, 234),
+            edge_light: LinearRgba::from_srgb_u8(210, 240, 255, 138),
+            highlight: LinearRgba::from_srgb_u8(242, 212, 148, 180),
+            text_primary: LinearRgba::from_srgb_u8(240, 244, 248, 255),
+            text_muted: LinearRgba::from_srgb_u8(176, 186, 196, 255),
         }
     }
 }
@@ -67,6 +75,6 @@ mod tests {
         assert!(palette.background.r < 0.01);
         assert!(palette.background.g < 0.01);
         assert!(palette.background.b < 0.01);
-        assert!(palette.highlight.a > 0.99);
+        assert!(palette.text_primary.a > 0.99);
     }
 }

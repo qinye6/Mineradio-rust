@@ -8,6 +8,9 @@ repository.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+bytemuck.workspace = true
+glyphon.workspace = true
+mineradio-core = { path = "../mineradio-core" }
 serde.workspace = true
 wgpu.workspace = true
 winit.workspace = true
