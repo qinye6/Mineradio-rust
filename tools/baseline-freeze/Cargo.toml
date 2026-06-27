@@ -1,0 +1,13 @@
+[package]
+name = "baseline-freeze"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+mineradio-core = { path = "../../crates/mineradio-core" }
+serde_json.workspace = true

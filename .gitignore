@@ -1,0 +1,9 @@
+/target/
+**/*.pdb
+assets/visual-baselines/*.png
+assets/visual-baselines/*.jpg
+assets/visual-baselines/*.jpeg
+assets/visual-baselines/*.webp
+assets/visual-baselines/*.mp4
+assets/visual-baselines/*.webm
+assets/visual-baselines/manifest.json

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "normal-playback-1280x720",
+    "kind": "screenshot",
+    "file_name": "normal-playback-1280x720.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Normal playback with control bar visible."
+  },
+  {
+    "id": "full-stage-1920x1080",
+    "kind": "screenshot",
+    "file_name": "full-stage-1920x1080.png",
+    "width": 1920,
+    "height": 1080,
+    "description": "Full visual stage during playback."
+  },
+  {
+    "id": "narrow-layout-390x720",
+    "kind": "screenshot",
+    "file_name": "narrow-layout-390x720.png",
+    "width": 390,
+    "height": 720,
+    "description": "Narrow layout reference."
+  },
+  {
+    "id": "splash-ready",
+    "kind": "screenshot",
+    "file_name": "splash-ready.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Splash screen ready state."
+  },
+  {
+    "id": "empty-home",
+    "kind": "screenshot",
+    "file_name": "empty-home.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Empty Home state."
+  },
+  {
+    "id": "search-results-open",
+    "kind": "screenshot",
+    "file_name": "search-results-open.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Search results open."
+  },
+  {
+    "id": "playlist-panel-open",
+    "kind": "screenshot",
+    "file_name": "playlist-panel-open.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Left playlist panel open."
+  },
+  {
+    "id": "shelf-passive",
+    "kind": "screenshot",
+    "file_name": "shelf-passive.png",
+    "width": 1280,
+    "height": 720,
+    "description": "3D shelf passive state."
+  },
+  {
+    "id": "shelf-hovered",
+    "kind": "screenshot",
+    "file_name": "shelf-hovered.png",
+    "width": 1280,
+    "height": 720,
+    "description": "3D shelf hovered state."
+  },
+  {
+    "id": "shelf-selected",
+    "kind": "screenshot",
+    "file_name": "shelf-selected.png",
+    "width": 1280,
+    "height": 720,
+    "description": "3D shelf selected state."
+  },
+  {
+    "id": "shelf-detail",
+    "kind": "screenshot",
+    "file_name": "shelf-detail.png",
+    "width": 1280,
+    "height": 720,
+    "description": "3D shelf detail page."
+  },
+  {
+    "id": "lyrics-normal",
+    "kind": "screenshot",
+    "file_name": "lyrics-normal.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Normal lyrics rendering."
+  },
+  {
+    "id": "lyrics-3d-stage",
+    "kind": "screenshot",
+    "file_name": "lyrics-3d-stage.png",
+    "width": 1280,
+    "height": 720,
+    "description": "3D stage lyrics rendering."
+  },
+  {
+    "id": "visual-console-open",
+    "kind": "screenshot",
+    "file_name": "visual-console-open.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Visual console open with default archive values."
+  },
+  {
+    "id": "desktop-lyrics-dark-bg",
+    "kind": "screenshot",
+    "file_name": "desktop-lyrics-dark-bg.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Desktop lyrics over dark background."
+  },
+  {
+    "id": "desktop-lyrics-light-bg",
+    "kind": "screenshot",
+    "file_name": "desktop-lyrics-light-bg.png",
+    "width": 1280,
+    "height": 720,
+    "description": "Desktop lyrics over light background."
+  }
+]
